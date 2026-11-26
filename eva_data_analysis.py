@@ -97,23 +97,34 @@ def add_duration_hours(df):
     return df_copy
 
 # Main code
+def main(input_file, output_file, graph_file):
+    """Reads EVA data from a .json and plots cumulative time in space
 
-print("--START--")
+    Args:
+        input_file (FilePath|str): path to input .json data
+        output_file (FilePath|str): save path for output .csv
+        graph_file (FilePath|str): save path for output plot
+    """
+    print("--START--")
 
-input_file = open('./eva-data.json', 'r', encoding='ascii')
-output_file = open('./eva-data.csv', 'w', encoding='utf-8')
-graph_file = './cumulative_eva_graph.png'
+    # Read the data from JSON file
+    eva_data = read_json_to_dataframe(input_file)
 
-# Read the data from JSON file
-eva_data = read_json_to_dataframe(input_file)
+    # Convert and export data to CSV file
+    write_dataframe_to_csv(eva_data, output_file)
 
-# Convert and export data to CSV file
-write_dataframe_to_csv(eva_data, output_file)
+    # Sort dataframe by date ready to be plotted (date values are on x-axis)
+    eva_data.sort_values('date', inplace=True)
 
-# Sort dataframe by date ready to be plotted (date values are on x-axis)
-eva_data.sort_values('date', inplace=True)
+    # Plot cumulative time spent in space over years
+    plot_cumulative_time_in_space(eva_data, graph_file)
 
-# Plot cumulative time spent in space over years
-plot_cumulative_time_in_space(eva_data, graph_file)
+    print("--END--")
 
-print("--END--")
+if __name__ == "__main__":
+    input_file = open('./eva-data.json', 'r', encoding='ascii')
+    output_file = open('./eva-data.csv', 'w', encoding='utf-8')
+    graph_file = './cumulative_eva_graph.png'
+    main(input_file=input_file,
+        output_file=output_file,
+        graph_file=graph_file)
