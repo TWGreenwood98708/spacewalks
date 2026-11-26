@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import pandas as pd
-
+import sys
 
 def read_json_to_dataframe(input_file):
     """
@@ -122,9 +122,16 @@ def main(input_file, output_file, graph_file):
     print("--END--")
 
 if __name__ == "__main__":
-    input_file = open('./eva-data.json', 'r', encoding='ascii')
-    output_file = open('./eva-data.csv', 'w', encoding='utf-8')
+    if len(sys.argv) < 3:
+        input_file = './eva-data.json'
+        output_file = './eva-data.csv'
+        print("Using default input and output files")
+    else:
+        input_file = sys.argv[1]
+        output_file = sys.argv[2]
+        print(f"Using input:{input_file}, output:{output_file}")
     graph_file = './cumulative_eva_graph.png'
+    
     main(input_file=input_file,
         output_file=output_file,
         graph_file=graph_file)
