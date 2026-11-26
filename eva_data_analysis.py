@@ -35,9 +35,9 @@ for i in data:
         if duration == '':
             pass
         else:
-            duration_hours_min=dt.datetime.strptime(duration,'%H:%M')
-            duration_hours = dt.timedelta(hours=duration_hours_min.hour, minutes=duration_hours_min.minute, seconds=duration_hours_min.second).total_seconds()/(60*60)
-            print(duration_hours_min,duration_hours)
+            duration_dt=dt.datetime.strptime(duration,'%H:%M')
+            duration_hours = dt.timedelta(hours=duration_dt.hour, minutes=duration_dt.minute, seconds=duration_dt.second).total_seconds()/(60*60)
+            print(duration_dt,duration_hours)
             time.append(duration_hours)
             if 'date' in data[j].keys():
                 date.append(dt.datetime.strptime(data[j]['date'][0:10], '%Y-%m-%d'))
@@ -47,14 +47,14 @@ for i in data:
                 time.pop(0)
     j+=1
 
-duration_hours_min=[0]
+duration_dt=[0]
 for i in time:
-    duration_hours_min.append(duration_hours_min[-1]+i)
+    duration_dt.append(duration_dt[-1]+i)
 
 date,time = zip(*sorted(zip(date, time)))
 
 
-plt.plot(date,duration_hours_min[1:], 'ko-')
+plt.plot(date,duration_dt[1:], 'ko-')
 plt.xlabel('Year')
 plt.ylabel('Total time spent in space to date (hours)')
 plt.tight_layout()
