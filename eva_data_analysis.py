@@ -6,16 +6,19 @@ input_file = open('./eva-data.json', 'r', encoding='ascii')
 output_file = open('./eva-data.csv', 'w', encoding='utf-8')
 graph_file = './cumulative_eva_graph.png'
 
+# Read json data into pandas dataframe
 eva_df = pd.read_json(input_file, convert_dates=['date'], encoding='ascii')
 eva_df['eva'] = eva_df['eva'].astype(float)
-eva_df.dropna(axis=0, subset=['duration', 'date'], inplace=True)
+eva_df.dropna(axis=0, subset=['duration', 'date'], inplace=True)  # remove rows with missing dates or duration
 
 eva_df.to_csv(output_file, index=False, encoding='utf-8')
 
-eva_df.sort_values('date', inplace=True)
+eva_df.sort_values('date', inplace=True)  # sorts by date for the cumulative sum
 
-eva_df['duration_hours'] = eva_df['duration'].str.split(":").apply(lambda x: int(x[0]) + int(x[1])/60)
+eva_df['duration_hours'] = eva_df['duration'].str.split(":").apply(lambda x: int(x[0]) + int(x[1])/60)  # parses duration:str to duration:float
 eva_df['cumulative_time'] = eva_df['duration_hours'].cumsum()
+
+# Plot cumulative time spent on EVAs over years
 plt.plot(eva_df['date'], eva_df['cumulative_time'], 'ko-')
 plt.xlabel('Year')
 plt.ylabel('Total time spent in space to date (hours)')
