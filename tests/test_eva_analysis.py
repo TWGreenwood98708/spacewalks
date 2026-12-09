@@ -1,6 +1,7 @@
 import pytest
-import pytest_cov
-from eva_data_analysis import text_to_duration, calculate_crew_size
+
+from eva_data_analysis import calculate_crew_size, text_to_duration
+
 
 def test_text_to_duration_float():
     actual_result = text_to_duration("10:20") 
